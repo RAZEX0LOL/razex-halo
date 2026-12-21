@@ -9,8 +9,8 @@
       content="File tools, a temporary shelf and music controls at the top of your Mac display. Download RazexHalo for Intel and Apple Silicon."
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css?v=0ac44ba75787" />
-    <script defer src="app.js?v=dfdecc445c09"></script>
+    <link rel="stylesheet" href="style.css?v=a3ff02eb70a0" />
+    <script defer src="app.js?v=cf2d5eb02f83"></script>
   </head>
   <body>
     <header>
@@ -57,102 +57,28 @@
             >Signing and first launch ↓</a
           >
         </div>
-        <div class="screen">
-          <svg
-            class="waves"
-            viewBox="0 0 600 620"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          ></svg>
-          <div class="bar" aria-hidden="true">
-            <span>Finder</span><span>◒　⌕　 9:41</span>
-          </div>
-          <div class="notch">
-            <div class="notchhead">
-              <img src="mark.svg" alt="" width="24" height="24" /> RazexHalo
-              <i></i><span data-ru="Демо">Demo</span>
-            </div>
-            <div class="tabs">
-              <button data-tab="actions" data-ru="Действия">Actions</button>
-              <button data-tab="music" data-ru="Музыка" aria-pressed="true">
+        <figure class="screen" data-gallery="panel">
+          <img
+            class="capture"
+            width="540"
+            height="233"
+            src="media/en-music.png"
+            alt="RazexHalo music controls on macOS"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <div class="switch">
+              <button data-shot="actions" data-ru="Действия">Actions</button>
+              <button data-shot="music" data-ru="Музыка" aria-pressed="true">
                 Music
               </button>
-              <button data-tab="shelf" data-ru="Полка">Shelf</button>
+              <button data-shot="shelf" data-ru="Полка">Shelf</button>
             </div>
-            <div class="pane" id="music">
-              <div class="track">
-                <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="sky" x2="0" y2="1">
-                      <stop stop-color="#4f40af" />
-                      <stop offset=".58" stop-color="#fb7989" />
-                      <stop offset="1" stop-color="#ffdea2" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="100" height="100" fill="url(#sky)" />
-                  <circle cx="62" cy="50" r="20" fill="#ffe5ae" />
-                  <path
-                    fill="#8d4a91"
-                    d="M0 64L28 41 52 60 79 48 100 57V100H0Z"
-                  />
-                  <path fill="#352664" d="M0 49Q30 70 50 67T100 51V100H0Z" />
-                  <path fill="#150e3b" d="M0 64L42 73 100 60V100H0Z" />
-                  <path
-                    fill="#ffb693"
-                    d="M57 71Q38 77 63 82T56 100H30Q78 88 55 84T57 71"
-                  />
-                </svg>
-                <div class="details">
-                  <strong id="trackTitle">Night Drive</strong
-                  ><small>RazexHalo Demo</small>
-                </div>
-                <div class="controls">
-                  <button id="prev" aria-label="Previous">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M22 4 12 12 22 20ZM12 4 2 12 12 20Z" />
-                    </svg>
-                  </button>
-                  <button id="play" aria-label="Pause">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M5 3H10V21H5ZM14 3H19V21H14Z" />
-                    </svg>
-                  </button>
-                  <button id="next" aria-label="Next">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M2 4 12 12 2 20ZM12 4 22 12 12 20Z" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div class="timeline">
-                <time id="elapsed">1:14</time
-                ><input
-                  type="range"
-                  min="0"
-                  max="204"
-                  value="74"
-                  aria-label="Position"
-                /><time>3:24</time>
-              </div>
-            </div>
-            <div class="pane" id="actions" hidden>
-              <div class="summary" aria-live="polite"></div>
-              <div class="choices"></div>
-            </div>
-            <div class="pane" id="shelf" hidden>
-              <div class="summary" data-ru="Выбери файл для обработки">
-                Choose a file for quick actions
-              </div>
-              <div class="choices"></div>
-            </div>
-          </div>
-          <div
-            class="caption"
-            data-ru="Попробуй демо — переключи вкладку или трек"
-          >
-            Try the demo — switch tabs or skip a track
-          </div>
-        </div>
+            <button class="play" type="button" data-ru="▶ Запись · 6 с">
+              ▶ Watch · 6s
+            </button>
+          </figcaption>
+        </figure>
       </section>
       <section id="guide">
         <h2 data-ru="Одна панель, три вкладки">One panel, three tabs</h2>
@@ -187,27 +113,25 @@
         </div>
       </section>
       <section class="panel">
-        <div class="demo">
-          <svg
-            class="waves"
-            viewBox="0 0 600 620"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          ></svg>
-          <div class="ring" id="ring">
-            <div class="core">
-              <svg viewBox="0 0 24 24"></svg><strong></strong>
+        <figure class="demo" data-gallery="ring">
+          <img
+            class="capture"
+            width="360"
+            height="360"
+            src="media/en-image.png"
+            alt="Image actions in the RazexHalo radial menu"
+            loading="lazy"
+          />
+          <figcaption>
+            <div class="switch">
+              <button data-shot="image" data-ru="Фото" aria-pressed="true">
+                Image
+              </button>
+              <button data-shot="pdf">PDF</button>
+              <button data-shot="video" data-ru="Видео">Video</button>
             </div>
-          </div>
-          <div class="switch">
-            <button data-mode="image" data-ru="Фото">Image</button
-            ><button data-mode="pdf">PDF</button
-            ><button data-mode="video" data-ru="Видео">Video</button>
-          </div>
-          <div class="hint" data-ru="Демо · выбери файл и нажми на действие">
-            Demo · choose a file type and tap an action
-          </div>
-        </div>
+          </figcaption>
+        </figure>
         <div>
           <h2 data-ru="Кольцо под курсором">A ring at your cursor</h2>
           <p
