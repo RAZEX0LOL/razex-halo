@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RazexHalo — File tools for Mac</title>
+    <title>RazexHalo — A top panel for your Mac</title>
     <meta
       name="description"
-      content="A native radial menu, file shelf and music controls for macOS. Download RazexHalo for Intel and Apple Silicon."
+      content="File tools, a temporary shelf and music controls at the top of your Mac display. Download RazexHalo for Intel and Apple Silicon."
     />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
@@ -34,14 +34,13 @@
             ><i></i>v0.4.1 <span>·</span>
             <span data-ru="Что нового ↗">Release notes ↗</span></a
           >
-          <h1 data-ru="Инструменты под курсором.">
-            File tools at your cursor.
-          </h1>
+          <h1 data-ru="Панель в чёлке Mac">A panel in your Mac’s notch</h1>
           <p
-            data-ru="Перетащи файл и нажми ⌥. RazexHalo покажет действия для него прямо под курсором. Все файлы обрабатываются на Mac."
+            data-ru="Наведи курсор на чёлку, чтобы переключить трек, обработать файл или оставить его на полке. На Mac без чёлки панель откроется под строкой меню."
           >
-            Drag a file and press ⌥ to see what you can do with it. Convert
-            images, merge PDFs or extract audio right on your Mac.
+            Hover over the notch to skip a track, convert a file or keep it on
+            the shelf. On Macs without a notch, the panel opens just below the
+            menu bar.
           </p>
           <a
             class="download"
@@ -58,6 +57,136 @@
             >Signing and first launch ↓</a
           >
         </div>
+        <div class="screen">
+          <svg
+            class="waves"
+            viewBox="0 0 600 620"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          ></svg>
+          <div class="bar" aria-hidden="true">
+            <span>Finder</span><span>◒　⌕　 9:41</span>
+          </div>
+          <div class="notch">
+            <div class="notchhead">
+              <img src="mark.svg" alt="" width="24" height="24" /> RazexHalo
+              <i></i><span data-ru="Демо">Demo</span>
+            </div>
+            <div class="tabs">
+              <button data-tab="actions" data-ru="Действия">Actions</button>
+              <button data-tab="music" data-ru="Музыка" aria-pressed="true">
+                Music
+              </button>
+              <button data-tab="shelf" data-ru="Полка">Shelf</button>
+            </div>
+            <div class="pane" id="music">
+              <div class="track">
+                <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sky" x2="0" y2="1">
+                      <stop stop-color="#4f40af" />
+                      <stop offset=".58" stop-color="#fb7989" />
+                      <stop offset="1" stop-color="#ffdea2" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#sky)" />
+                  <circle cx="62" cy="50" r="20" fill="#ffe5ae" />
+                  <path
+                    fill="#8d4a91"
+                    d="M0 64L28 41 52 60 79 48 100 57V100H0Z"
+                  />
+                  <path fill="#352664" d="M0 49Q30 70 50 67T100 51V100H0Z" />
+                  <path fill="#150e3b" d="M0 64L42 73 100 60V100H0Z" />
+                  <path
+                    fill="#ffb693"
+                    d="M57 71Q38 77 63 82T56 100H30Q78 88 55 84T57 71"
+                  />
+                </svg>
+                <div class="details">
+                  <strong id="trackTitle">Night Drive</strong
+                  ><small>RazexHalo Demo</small>
+                </div>
+                <div class="controls">
+                  <button id="prev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M22 4 12 12 22 20ZM12 4 2 12 12 20Z" />
+                    </svg>
+                  </button>
+                  <button id="play" aria-label="Pause">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 3H10V21H5ZM14 3H19V21H14Z" />
+                    </svg>
+                  </button>
+                  <button id="next" aria-label="Next">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M2 4 12 12 2 20ZM12 4 22 12 12 20Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="timeline">
+                <time id="elapsed">1:14</time
+                ><input
+                  type="range"
+                  min="0"
+                  max="204"
+                  value="74"
+                  aria-label="Position"
+                /><time>3:24</time>
+              </div>
+            </div>
+            <div class="pane" id="actions" hidden>
+              <div class="summary" aria-live="polite"></div>
+              <div class="choices"></div>
+            </div>
+            <div class="pane" id="shelf" hidden>
+              <div class="summary" data-ru="Выбери файл для обработки">
+                Choose a file for quick actions
+              </div>
+              <div class="choices"></div>
+            </div>
+          </div>
+          <div
+            class="caption"
+            data-ru="Попробуй демо — переключи вкладку или трек"
+          >
+            Try the demo — switch tabs or skip a track
+          </div>
+        </div>
+      </section>
+      <section id="guide">
+        <h2 data-ru="Одна панель, три вкладки">One panel, three tabs</h2>
+        <div class="steps">
+          <article>
+            <h3 data-ru="Действия">Actions</h3>
+            <p
+              data-ru="Перетащи файл на панель. Уменьши фото, объедини PDF или извлеки звук из видео. Результат сохранится рядом с оригиналом."
+            >
+              Drop files onto the panel to resize a photo, merge PDFs or extract
+              audio from video. A new copy appears beside the original.
+            </p>
+          </article>
+          <article>
+            <h3 data-ru="Музыка">Music</h3>
+            <p
+              data-ru="Узнай, что играет, поставь трек на паузу или перемотай его. Доступные команды зависят от плеера."
+            >
+              See what’s playing, pause a song or jump to your favorite part.
+              Available controls depend on your player.
+            </p>
+          </article>
+          <article>
+            <h3 data-ru="Полка">Shelf</h3>
+            <p
+              data-ru="Оставь файл на полке, открой другое приложение и перетащи файл туда. Полка хранит ссылки до выхода из RazexHalo."
+            >
+              Leave a file on the shelf, switch apps and drag it out when you’re
+              ready. The shelf keeps references until you quit.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="panel">
         <div class="demo">
           <svg
             class="waves"
@@ -79,68 +208,19 @@
             Demo · choose a file type and tap an action
           </div>
         </div>
-      </section>
-      <section id="guide">
-        <h2 data-ru="Три способа работать с файлами">
-          Three ways to work with files
-        </h2>
-        <div class="steps">
-          <article>
-            <div><kbd>⌥</kbd><kbd>⌘</kbd></div>
-            <h3 data-ru="Вызови кольцо">Open the ring</h3>
-            <p
-              data-ru="Удерживай ⌥ ⌘ для быстрых действий. Выбери пипетку, снимок области или режим без сна."
-            >
-              Hold ⌥ ⌘ for quick actions. Pick a color, capture part of your
-              screen or keep your Mac awake.
-            </p>
-          </article>
-          <article>
-            <div><kbd>⌥</kbd><kbd>↖</kbd></div>
-            <h3 data-ru="Обработай копию">Work on a copy</h3>
-            <p
-              data-ru="Начни перетаскивать файл в Finder, нажми ⌥ и отпусти его над действием. Результат появится рядом с оригиналом."
-            >
-              Drag from Finder, press ⌥ and drop onto an action. RazexHalo saves
-              the result beside the original.
-            </p>
-          </article>
-          <article>
-            <div><kbd>↑</kbd></div>
-            <h3 data-ru="Оставь на полке">Use the shelf</h3>
-            <p
-              data-ru="Перетащи файл к камере, затем забери его в другом приложении. Ссылки хранятся до выхода из RazexHalo."
-            >
-              Drop files near the camera, then drag them into another app. The
-              shelf keeps references until you quit.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="notch">
-          <div class="notchhead">
-            <img src="mark.svg" alt="" width="24" height="24" /> RazexHalo
-            <span>×</span>
-          </div>
-          <div class="tabs">
-            <span data-ru="Действия">Actions</span><b data-ru="Музыка">Music</b
-            ><span data-ru="Полка">Shelf</span>
-          </div>
-          <div class="track">
-            <div class="cover">♫</div>
-            <div><strong>Night Drive</strong><small>RazexHalo Demo</small></div>
-            <span>◀◀　Ⅱ　▶▶</span>
-          </div>
-          <div class="progress"></div>
-        </div>
         <div>
-          <h2 data-ru="Музыка у камеры">Music by the camera</h2>
+          <h2 data-ru="Кольцо под курсором">A ring at your cursor</h2>
           <p
-            data-ru="Наведи курсор на верхнюю панель, чтобы переключить трек или поставить музыку на паузу. Доступные команды зависят от плеера."
+            data-ru="Есть и другой способ. Начни перетаскивать файл в Finder, нажми ⌥ и отпусти его над нужным действием."
           >
-            Hover over the top panel to skip a track or pause playback.
-            Available controls depend on your player.
+            For a shortcut, drag a file from Finder, press ⌥ and drop it onto an
+            action.
+          </p>
+          <p
+            data-ru="Без файла удерживай ⌥ ⌘, чтобы открыть пипетку, сделать снимок или отключить сон."
+          >
+            Hold ⌥ ⌘ without a file to pick a color, take a screenshot or keep
+            your Mac awake.
           </p>
         </div>
       </section>

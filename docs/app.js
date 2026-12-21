@@ -3,7 +3,7 @@ const ru =
     navigator.language.split("-")[0]) === "ru";
 document.documentElement.lang = ru ? "ru" : "en";
 if (ru) {
-  document.title = "RazexHalo — инструменты для файлов на Mac";
+  document.title = "RazexHalo — верхняя панель для Mac";
   document
     .querySelectorAll("[data-ru]")
     .forEach((el) => (el.textContent = el.dataset.ru));
@@ -109,16 +109,111 @@ document
   .querySelectorAll("[data-mode]")
   .forEach((b) => (b.onclick = () => select(b.dataset.mode)));
 select("image");
-const waves = document.querySelector(".waves");
-for (let i = 0; i < 80; i++) {
-  const y = 275 + i * 5;
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute(
-    "d",
-    `M-20 ${y} C180 ${y + 300 - i * 4},360 ${y - 360 + i * 6},640 ${y - 130 - i * 1.6}`,
-  );
-  path.setAttribute("fill", "none");
-  path.setAttribute("stroke", "#cffaff");
-  path.setAttribute("opacity", 0.26 - i * 0.0025);
-  waves.appendChild(path);
+for (const waves of document.querySelectorAll(".waves")) {
+  for (let i = 0; i < 80; i++) {
+    const y = 275 + i * 5;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute(
+      "d",
+      `M-20 ${y} C180 ${y + 300 - i * 4},360 ${y - 360 + i * 6},640 ${y - 130 - i * 1.6}`,
+    );
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#cffaff");
+    path.setAttribute("opacity", 0.26 - i * 0.0025);
+    waves.appendChild(path);
+  }
 }
+const byId = (id) => document.getElementById(id);
+function showTab(name) {
+  document
+    .querySelectorAll("[data-tab]")
+    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === name));
+  document
+    .querySelectorAll(".pane")
+    .forEach((el) => (el.hidden = el.id !== name));
+}
+document
+  .querySelectorAll("[data-tab]")
+  .forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+function tile(icon, label, action) {
+  const button = document.createElement("button");
+  button.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+    paths[icon] +
+    '"/></svg>';
+  button.append(label);
+  button.onclick = action;
+  return button;
+}
+function chooseFile(mode) {
+  const [file, ...options] = sets[mode];
+  const list = document.querySelector("#actions .choices");
+  const summary = document.querySelector("#actions .summary");
+  summary.textContent = file;
+  list.replaceChildren();
+  for (const [icon, en, translation] of options) {
+    const label = ru && translation ? translation : en;
+    const button = tile(icon, label, () => {
+      list
+        .querySelectorAll("button")
+        .forEach((b) => b.setAttribute("aria-pressed", b === button));
+      summary.textContent = file + "  →  " + label;
+    });
+    list.append(button);
+  }
+}
+for (const [mode, [file]] of Object.entries(sets)) {
+  document.querySelector("#shelf .choices").append(
+    tile(mode, file, () => {
+      chooseFile(mode);
+      showTab("actions");
+    }),
+  );
+}
+chooseFile("image");
+const songs = ["Night Drive", "First Light", "After Hours"];
+let index = 0,
+  playing = true;
+const slider = document.querySelector(".timeline input");
+function position(value) {
+  slider.value = value;
+  byId("elapsed").textContent =
+    Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
+}
+function skip(step) {
+  index = (index + step + songs.length) % songs.length;
+  byId("trackTitle").textContent = songs[index];
+  document.querySelector(".art").style.filter =
+    "hue-rotate(" + index * 105 + "deg)";
+  position(0);
+}
+function playback() {
+  byId("play").setAttribute(
+    "aria-label",
+    playing ? (ru ? "Пауза" : "Pause") : ru ? "Играть" : "Play",
+  );
+  byId("play")
+    .querySelector("path")
+    .setAttribute(
+      "d",
+      playing ? "M5 3H10V21H5ZM14 3H19V21H14Z" : "M6 3L21 12L6 21Z",
+    );
+}
+byId("prev").onclick = () => skip(-1);
+byId("next").onclick = () => skip(1);
+byId("play").onclick = () => {
+  playing = !playing;
+  playback();
+};
+if (ru) {
+  byId("prev").setAttribute("aria-label", "Предыдущий");
+  byId("next").setAttribute("aria-label", "Следующий");
+  slider.setAttribute("aria-label", "Позиция");
+}
+playback();
+slider.oninput = () => position(Number(slider.value));
+setInterval(() => {
+  if (!playing || document.hidden || byId("music").hidden) return;
+  if (slider.value === slider.max) skip(1);
+  else position(Number(slider.value) + 1);
+}, 1000);
