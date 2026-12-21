@@ -144,14 +144,17 @@ struct PlayerView: View {
           HStack {
             VStack(alignment: .leading, spacing: 4) {
               Text(track.title ?? "").font(.headline)
-              Text(track.artist ?? track.album ?? "Сейчас играет").foregroundStyle(.secondary)
+              Text(track.artist ?? track.album ?? NSLocalizedString("Now playing", comment: ""))
+                .foregroundStyle(.secondary)
             }.lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 2) {
-              control(5, "backward.fill", "Предыдущий")
+              control(5, "backward.fill", NSLocalizedString("Previous", comment: ""))
               control(
                 2, track.playing == true ? "pause.fill" : "play.fill",
-                track.playing == true ? "Пауза" : "Играть")
-              control(4, "forward.fill", "Следующий")
+                track.playing == true
+                  ? NSLocalizedString("Pause", comment: "") : NSLocalizedString("Play", comment: "")
+              )
+              control(4, "forward.fill", NSLocalizedString("Next", comment: ""))
             }
           }
           if track.duration > 0 {
@@ -180,19 +183,21 @@ struct PlayerView: View {
       }
     } else {
       Label(
-        music.unavailable ? "Медиасервис недоступен" : "Включите музыку в плеере на Mac",
+        music.unavailable
+          ? NSLocalizedString("Media controls unavailable", comment: "")
+          : NSLocalizedString("Play music in a Mac app to get started", comment: ""),
         systemImage: "music.note.list"
       ).foregroundStyle(.secondary)
-      if music.unavailable { Button("Повторить") { music.start() } }
+      if music.unavailable { Button(NSLocalizedString("Retry", comment: "")) { music.start() } }
     }
   }
   func clock(_ t: Double) -> String { String(format: "%d:%02d", Int(t) / 60, Int(t) % 60) }
 }
 
 enum IslandTab: String, CaseIterable {
-  case tools = "Действия"
-  case music = "Музыка"
-  case shelf = "Полка"
+  case tools = "Actions"
+  case music = "Music"
+  case shelf = "Shelf"
   var symbol: String {
     switch self {
     case .tools: "square.grid.2x2"
@@ -205,7 +210,10 @@ struct ShelfView: View {
   @ObservedObject var state: IslandState
   var body: some View {
     if state.shelf.isEmpty {
-      Label("Перетащите файлы к камере", systemImage: "tray.and.arrow.down").foregroundStyle(
+      Label(
+        NSLocalizedString("Drag files to the top panel", comment: ""),
+        systemImage: "tray.and.arrow.down"
+      ).foregroundStyle(
         .secondary)
     } else {
       HStack {
@@ -227,14 +235,16 @@ struct ShelfView: View {
                 } label: {
                   Image(systemName: "xmark.circle.fill").padding(4)
                 }
-                .buttonStyle(.plain).help("Убрать с полки")
+                .buttonStyle(.plain).help(NSLocalizedString("Remove from shelf", comment: ""))
               }.help(url.lastPathComponent)
             }
           }
         }
         VStack(spacing: 10) {
-          Button("Выбрать все") { state.load(state.shelf) }.haloButton()
-          Button("Очистить") { state.shelf = [] }.buttonStyle(.plain).foregroundStyle(.secondary)
+          Button(NSLocalizedString("Select all", comment: "")) { state.load(state.shelf) }
+            .haloButton()
+          Button(NSLocalizedString("Clear", comment: "")) { state.shelf = [] }.buttonStyle(.plain)
+            .foregroundStyle(.secondary)
         }
       }
     }

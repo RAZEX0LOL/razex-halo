@@ -33,10 +33,11 @@ import SwiftUI
     item.button?.toolTip = "RazexHalo"
     let menu = NSMenu()
     for (name, selector, key) in [
-      ("Открыть RazexHalo", #selector(openRing), "o"),
-      ("Верхняя панель", #selector(openIsland), "i"),
-      ("Выбрать файлы…", #selector(choose), "f"),
-      ("Настройки…", #selector(settings), ","), ("Завершить RazexHalo", #selector(quit), "q"),
+      (NSLocalizedString("Open RazexHalo", comment: ""), #selector(openRing), "o"),
+      (NSLocalizedString("Top panel", comment: ""), #selector(openIsland), "i"),
+      (NSLocalizedString("Choose files…", comment: ""), #selector(choose), "f"),
+      (NSLocalizedString("Settings…", comment: ""), #selector(settings), ","),
+      (NSLocalizedString("Quit RazexHalo", comment: ""), #selector(quit), "q"),
     ] {
       menu.addItem(withTitle: name, action: selector, keyEquivalent: key).target = self
     }
@@ -216,7 +217,7 @@ import SwiftUI
       case .paste:
         let urls = DropView.files(.general)
         if urls.isEmpty {
-          alert("Скопируйте файлы в Finder.")
+          alert(NSLocalizedString("Copy files in Finder first.", comment: ""))
         } else if inIsland {
           island.present(urls)
         } else {
@@ -254,7 +255,11 @@ import SwiftUI
       case .path: copy(files.map(\.path).joined(separator: "\n"))
       case .text:
         let value = files.compactMap { PDFDocument(url: $0)?.string }.joined(separator: "\n")
-        if value.isEmpty { alert("В PDF нет доступного текста.") } else { copy(value) }
+        if value.isEmpty {
+          alert(NSLocalizedString("No text could be extracted from this PDF.", comment: ""))
+        } else {
+          copy(value)
+        }
       case .info:
         alert(
           try files.map { url in
@@ -268,7 +273,8 @@ import SwiftUI
         island.state.result = false
         island.state.busy = true
         item.button?.image = NSImage(
-          systemSymbolName: "hourglass", accessibilityDescription: "Обработка")
+          systemSymbolName: "hourglass",
+          accessibilityDescription: NSLocalizedString("Processing", comment: ""))
         Task {
           defer {
             busy = false
@@ -300,22 +306,24 @@ struct Preferences: View {
   @AppStorage("show") var show = true
   var body: some View {
     Form {
-      Section("Управление") {
-        Toggle("Верхняя панель", isOn: $island)
-        Picker("Расположение", selection: $placement) {
-          Text("Автоматически").tag("auto")
-          Text("У чёлки").tag("notch")
-          Text("Под Dynamic Island").tag("island")
+      Section(NSLocalizedString("Controls", comment: "")) {
+        Toggle(NSLocalizedString("Top panel", comment: ""), isOn: $island)
+        Picker(NSLocalizedString("Position", comment: ""), selection: $placement) {
+          Text(NSLocalizedString("Automatic", comment: "")).tag("auto")
+          Text(NSLocalizedString("At the notch", comment: "")).tag("notch")
+          Text(NSLocalizedString("Below Dynamic Island", comment: "")).tag("island")
         }.disabled(!island)
-        Toggle("Музыкальный виджет", isOn: $media).disabled(!island)
-        Toggle("⌥ при перетаскивании файла", isOn: $drag)
-        Toggle("Удержание ⌥ ⌘ для быстрых действий", isOn: $quick)
+        Toggle(NSLocalizedString("Music widget", comment: ""), isOn: $media).disabled(!island)
+        Toggle(NSLocalizedString("Press ⌥ while dragging a file", comment: ""), isOn: $drag)
+        Toggle(NSLocalizedString("Hold ⌥ ⌘ for quick actions", comment: ""), isOn: $quick)
       }
       Section {
-        Toggle("Показывать результат в Finder", isOn: $show)
+        Toggle(NSLocalizedString("Show results in Finder", comment: ""), isOn: $show)
       } footer: {
         Text(
-          "RazexHalo сохраняет копии рядом с оригиналами. Пипетка, снимок области, путь и текст PDF попадают в буфер обмена."
+          NSLocalizedString(
+            "RazexHalo saves copies beside the originals. Colors, screenshots, paths and PDF text go to the clipboard.",
+            comment: "")
         )
       }
     }.formStyle(.grouped).frame(width: 430, height: 392)

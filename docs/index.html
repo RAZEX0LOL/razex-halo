@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RazexHalo — File tools for Mac</title>
+    <meta
+      name="description"
+      content="A native radial menu, file shelf and music controls for macOS. Download RazexHalo for Intel and Apple Silicon."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home"
+        ><img src="mark.svg" alt="" width="34" height="34" />RazexHalo</a
+      >
+      <nav>
+        <a href="#guide" data-ru="Как пользоваться">How it works</a
+        ><a href="https://github.com/RAZEX0LOL/razex-halo">GitHub ↗</a>
+        <div class="langs">
+          <a href="?lang=en" lang="en">EN</a><a href="?lang=ru" lang="ru">RU</a>
+        </div>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="intro">
+          <a
+            class="version"
+            href="https://github.com/RAZEX0LOL/razex-halo/releases/tag/v0.4.1"
+            ><i></i>v0.4.1 <span>·</span>
+            <span data-ru="Что нового ↗">Release notes ↗</span></a
+          >
+          <h1 data-ru="Инструменты под курсором.">
+            File tools at your cursor.
+          </h1>
+          <p
+            data-ru="Перетащи файл и нажми ⌥. RazexHalo покажет действия для него прямо под курсором. Все файлы обрабатываются на Mac."
+          >
+            Drag a file and press ⌥ to see what you can do with it. Convert
+            images, merge PDFs or extract audio right on your Mac.
+          </p>
+          <a
+            class="download"
+            href="https://github.com/RAZEX0LOL/razex-halo/releases/download/v0.4.1/RazexHalo-0.4.1-universal.dmg"
+            ><svg viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            ><span data-ru="Скачать для macOS">Download for macOS</span></a
+          >
+          <small
+            >macOS 13+ &nbsp; · &nbsp; Apple Silicon &amp; Intel &nbsp; · &nbsp;
+            DMG</small
+          >
+          <a class="note" href="#install" data-ru="О подписи и первом запуске ↓"
+            >Signing and first launch ↓</a
+          >
+        </div>
+        <div class="demo">
+          <svg
+            class="waves"
+            viewBox="0 0 600 620"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          ></svg>
+          <div class="ring" id="ring">
+            <div class="core">
+              <svg viewBox="0 0 24 24"></svg><strong></strong>
+            </div>
+          </div>
+          <div class="switch">
+            <button data-mode="image" data-ru="Фото">Image</button
+            ><button data-mode="pdf">PDF</button
+            ><button data-mode="video" data-ru="Видео">Video</button>
+          </div>
+          <div class="hint" data-ru="Демо · выбери файл и нажми на действие">
+            Demo · choose a file type and tap an action
+          </div>
+        </div>
+      </section>
+      <section id="guide">
+        <h2 data-ru="Три способа работать с файлами">
+          Three ways to work with files
+        </h2>
+        <div class="steps">
+          <article>
+            <div><kbd>⌥</kbd><kbd>⌘</kbd></div>
+            <h3 data-ru="Вызови кольцо">Open the ring</h3>
+            <p
+              data-ru="Удерживай ⌥ ⌘ для быстрых действий. Выбери пипетку, снимок области или режим без сна."
+            >
+              Hold ⌥ ⌘ for quick actions. Pick a color, capture part of your
+              screen or keep your Mac awake.
+            </p>
+          </article>
+          <article>
+            <div><kbd>⌥</kbd><kbd>↖</kbd></div>
+            <h3 data-ru="Обработай копию">Work on a copy</h3>
+            <p
+              data-ru="Начни перетаскивать файл в Finder, нажми ⌥ и отпусти его над действием. Результат появится рядом с оригиналом."
+            >
+              Drag from Finder, press ⌥ and drop onto an action. RazexHalo saves
+              the result beside the original.
+            </p>
+          </article>
+          <article>
+            <div><kbd>↑</kbd></div>
+            <h3 data-ru="Оставь на полке">Use the shelf</h3>
+            <p
+              data-ru="Перетащи файл к камере, затем забери его в другом приложении. Ссылки хранятся до выхода из RazexHalo."
+            >
+              Drop files near the camera, then drag them into another app. The
+              shelf keeps references until you quit.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="notch">
+          <div class="notchhead">
+            <img src="mark.svg" alt="" width="24" height="24" /> RazexHalo
+            <span>×</span>
+          </div>
+          <div class="tabs">
+            <span data-ru="Действия">Actions</span><b data-ru="Музыка">Music</b
+            ><span data-ru="Полка">Shelf</span>
+          </div>
+          <div class="track">
+            <div class="cover">♫</div>
+            <div><strong>Night Drive</strong><small>RazexHalo Demo</small></div>
+            <span>◀◀　Ⅱ　▶▶</span>
+          </div>
+          <div class="progress"></div>
+        </div>
+        <div>
+          <h2 data-ru="Музыка у камеры">Music by the camera</h2>
+          <p
+            data-ru="Наведи курсор на верхнюю панель, чтобы переключить трек или поставить музыку на паузу. Доступные команды зависят от плеера."
+          >
+            Hover over the top panel to skip a track or pause playback.
+            Available controls depend on your player.
+          </p>
+        </div>
+      </section>
+      <section id="install">
+        <h2 data-ru="Установка и первый запуск">
+          Installation and first launch
+        </h2>
+        <p
+          data-ru="Открой DMG, перетащи RazexHalo в «Программы» и запусти оттуда. Язык можно выбрать в настройках macOS → Основные → Язык и регион → Приложения."
+        >
+          Open the DMG, drag RazexHalo into Applications and launch it there.
+          Choose your language in System Settings → General → Language &amp;
+          Region → Applications.
+        </p>
+        <p
+          data-ru="Приложение и образ подписаны Developer ID. Нотарификация Apple не пройдена. Gatekeeper может заблокировать первый запуск."
+        >
+          The app and disk image are signed with Developer ID. Apple has not
+          notarized this build. Gatekeeper may block the first launch.
+        </p>
+        <a
+          href="https://github.com/RAZEX0LOL/razex-halo/releases/download/v0.4.1/RazexHalo-0.4.1-universal.dmg.sha256"
+          data-ru="Скачать контрольную сумму SHA-256 ↗"
+          >Download SHA-256 checksum ↗</a
+        >
+      </section>
+    </main>
+    <footer>
+      <span
+        >RazexHalo · <a href="https://github.com/RAZEX0LOL">RAZEX0LOL</a></span
+      ><a
+        href="https://github.com/RAZEX0LOL/razex-halo/issues"
+        data-ru="Сообщить об ошибке ↗"
+        >Report an issue ↗</a
+      >
+    </footer>
+  </body>
+</html>

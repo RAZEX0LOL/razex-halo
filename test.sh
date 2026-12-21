@@ -11,3 +11,4 @@ else
 fi
 swiftc -target "${CPU:-$(uname -m)}-apple-macos13.0" -swift-version 6 Sources/{Core,Ring,Island,Widgets}.swift Tests/IslandSmoke.swift -o build/island-smoke
 build/island-smoke
+if [[ -d build/RazexHalo.app ]]; then swift Tests/Localization.swift; fi

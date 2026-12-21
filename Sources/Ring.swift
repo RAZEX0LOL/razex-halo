@@ -8,10 +8,14 @@ import SwiftUI
   var run: (Action) -> Void = { _ in }
   var title: String {
     if files.isEmpty { return "RazexHalo" }
-    return files.count == 1 ? files[0].lastPathComponent : "Файлов · \(files.count)"
+    return files.count == 1
+      ? files[0].lastPathComponent
+      : String(format: NSLocalizedString("Files · %lld", comment: ""), Int64(files.count))
   }
   func label(_ action: Action) -> String {
-    action == .awake && awake ? "Вернуть сон" : action.rawValue
+    action == .awake && awake
+      ? NSLocalizedString("Allow sleep", comment: "")
+      : NSLocalizedString(action.rawValue, comment: "")
   }
 }
 

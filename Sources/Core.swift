@@ -5,28 +5,28 @@ import PDFKit
 import UniformTypeIdentifiers
 
 enum Action: String, CaseIterable {
-  case choose = "Файлы…"
-  case color = "Пипетка"
-  case shot = "Снимок"
-  case awake = "Без сна"
-  case paste = "Из буфера"
-  case settings = "Настройки"
+  case choose = "Files…"
+  case color = "Pick color"
+  case shot = "Screenshot"
+  case awake = "Stay awake"
+  case paste = "Paste files"
+  case settings = "Settings"
   case jpg = "JPEG"
   case png = "PNG"
-  case small = "Сжать"
-  case resize = "До 1600 px"
-  case path = "Путь"
-  case zip = "Архив"
-  case text = "Текст"
-  case rotate = "Повернуть"
-  case merge = "Объединить"
-  case page = "Обложка"
-  case copy = "Копия"
-  case reveal = "В Finder"
-  case sound = "В M4A"
-  case movie = "В MP4"
-  case hd = "До 720p"
-  case info = "Сведения"
+  case small = "Compress"
+  case resize = "Fit 1600 px"
+  case path = "Copy path"
+  case zip = "Zip"
+  case text = "Copy text"
+  case rotate = "Rotate"
+  case merge = "Merge"
+  case page = "First page"
+  case copy = "Duplicate"
+  case reveal = "In Finder"
+  case sound = "To M4A"
+  case movie = "To MP4"
+  case hd = "Fit 720p"
+  case info = "Get info"
   var icon: String {
     switch self {
     case .choose: "folder"
@@ -81,7 +81,7 @@ struct Failure: LocalizedError {
 
 enum Engine {
   static func render(_ action: Action, _ urls: [URL]) async throws -> [URL] {
-    guard !urls.isEmpty else { throw Failure("Выберите файлы") }
+    guard !urls.isEmpty else { throw Failure(NSLocalizedString("Select files", comment: "")) }
     var results = [URL]()
     let fm = FileManager.default
     for source in action == .merge ? [urls[0]] : urls {
@@ -98,7 +98,7 @@ enum Engine {
       case .movie, .hd: ext = "mp4"
       case .zip: ext = "zip"
       case .copy: ext = source.pathExtension
-      default: throw Failure("Действие недоступно")
+      default: throw Failure(NSLocalizedString("This action is unavailable.", comment: ""))
       }
       let tmp = staging.appendingPathComponent("output").appendingPathExtension(ext)
       switch action {
@@ -109,7 +109,9 @@ enum Engine {
         process.arguments = ["-c", "-k", "--keepParent", source.path, tmp.path]
         try process.run()
         process.waitUntilExit()
-        guard process.terminationStatus == 0 else { throw Failure("Не удалось создать ZIP") }
+        guard process.terminationStatus == 0 else {
+          throw Failure(NSLocalizedString("Could not create the ZIP archive.", comment: ""))
+        }
       case .movie, .hd, .sound:
         let asset = AVURLAsset(url: source)
         let preset =
@@ -117,7 +119,7 @@ enum Engine {
           ? AVAssetExportPresetAppleM4A
           : action == .hd ? AVAssetExportPreset1280x720 : AVAssetExportPresetHighestQuality
         guard let session = AVAssetExportSession(asset: asset, presetName: preset) else {
-          throw Failure("Формат не поддерживается")
+          throw Failure(NSLocalizedString("This format is not supported.", comment: ""))
         }
         let type: AVFileType = action == .sound ? .m4a : .mp4
         if #available(macOS 15, *) {
@@ -127,7 +129,7 @@ enum Engine {
           session.outputFileType = type
           await session.export()
           guard session.status == .completed else {
-            throw session.error ?? Failure("Ошибка экспорта")
+            throw session.error ?? Failure(NSLocalizedString("Export failed.", comment: ""))
           }
         }
       case .rotate, .merge, .page:
@@ -155,14 +157,14 @@ enum Engine {
       let props = CGImageSourceCopyPropertiesAtIndex(input, 0, nil) as? [CFString: Any],
       let w = props[kCGImagePropertyPixelWidth] as? Int,
       let h = props[kCGImagePropertyPixelHeight] as? Int
-    else { throw Failure("Не удалось прочитать изображение") }
+    else { throw Failure(NSLocalizedString("Could not read the image.", comment: "")) }
     let size = action == .resize ? min(1600, max(w, h)) : max(w, h)
     let options: [CFString: Any] = [
       kCGImageSourceCreateThumbnailFromImageAlways: true,
       kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: size,
     ]
     guard let cg = CGImageSourceCreateThumbnailAtIndex(input, 0, options as CFDictionary) else {
-      throw Failure("Ошибка декодирования")
+      throw Failure(NSLocalizedString("Could not decode the image.", comment: ""))
     }
     try save(cg, out, action == .small ? 0.62 : 0.92)
   }
@@ -170,23 +172,27 @@ enum Engine {
     let type: UTType = out.pathExtension == "png" ? .png : .jpeg
     guard
       let dest = CGImageDestinationCreateWithURL(out as CFURL, type.identifier as CFString, 1, nil)
-    else { throw Failure("Ошибка записи") }
+    else { throw Failure(NSLocalizedString("Could not write the file.", comment: "")) }
     CGImageDestinationAddImage(
       dest, cg, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
-    guard CGImageDestinationFinalize(dest) else { throw Failure("Не удалось сохранить файл") }
+    guard CGImageDestinationFinalize(dest) else {
+      throw Failure(NSLocalizedString("Could not save the file.", comment: ""))
+    }
   }
   static func pdf(_ action: Action, _ urls: [URL], _ out: URL) throws {
     let result = PDFDocument()
     for url in urls {
       guard let doc = PDFDocument(url: url), !doc.isLocked, doc.pageCount > 0 else {
-        throw Failure("PDF заблокирован или повреждён")
+        throw Failure(NSLocalizedString("The PDF is locked or damaged.", comment: ""))
       }
       for i in 0..<doc.pageCount {
-        guard let page = doc.page(at: i) else { throw Failure("Ошибка чтения страницы") }
+        guard let page = doc.page(at: i) else {
+          throw Failure(NSLocalizedString("Could not read the page.", comment: ""))
+        }
         if action == .page {
           let preview = page.thumbnail(of: CGSize(width: 1200, height: 1600), for: .cropBox)
           guard let cg = preview.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
-            throw Failure("Ошибка экспорта")
+            throw Failure(NSLocalizedString("Export failed.", comment: ""))
           }
           return try save(cg, out, 1)
         }
@@ -194,6 +200,8 @@ enum Engine {
         result.insert(page, at: result.pageCount)
       }
     }
-    guard result.write(to: out) else { throw Failure("Ошибка сохранения PDF") }
+    guard result.write(to: out) else {
+      throw Failure(NSLocalizedString("Could not save the PDF.", comment: ""))
+    }
   }
 }

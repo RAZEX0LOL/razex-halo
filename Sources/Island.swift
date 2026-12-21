@@ -41,11 +41,14 @@ struct IslandOutline: Shape {
   var perform: (Action, [URL]) -> Void = { _, _ in }
   var dismiss: () -> Void = {}
   var title: String {
-    if busy { return "Обработка…" }
-    if targeting { return "Отпустите файлы здесь" }
-    if files.isEmpty { return "Быстрые действия" }
-    let name = files.count == 1 ? files[0].lastPathComponent : "Файлов · \(files.count)"
-    return result ? "Готово · " + name : name
+    if busy { return NSLocalizedString("Processing…", comment: "") }
+    if targeting { return NSLocalizedString("Drop files here", comment: "") }
+    if files.isEmpty { return NSLocalizedString("Quick actions", comment: "") }
+    let name =
+      files.count == 1
+      ? files[0].lastPathComponent
+      : String(format: NSLocalizedString("Files · %lld", comment: ""), Int64(files.count))
+    return result ? NSLocalizedString("Saved · ", comment: "") + name : name
   }
   func load(_ urls: [URL], result: Bool = false) {
     tab = .tools
@@ -146,7 +149,7 @@ struct IslandContent: View {
             Image(systemName: "xmark.circle.fill").font(.system(size: 19)).foregroundStyle(
               .secondary)
           }
-          .buttonStyle(.plain).accessibilityLabel("Закрыть")
+          .buttonStyle(.plain).accessibilityLabel(NSLocalizedString("Close", comment: ""))
         }.frame(width: 454, height: state.top)
         VStack(spacing: 10) {
           HStack(spacing: 4) {
@@ -156,7 +159,7 @@ struct IslandContent: View {
               } label: {
                 HStack(spacing: 6) {
                   Image(systemName: tab.symbol)
-                  Text(tab.rawValue)
+                  Text(NSLocalizedString(tab.rawValue, comment: ""))
                   if tab == .shelf && !state.shelf.isEmpty {
                     Text(String(state.shelf.count)).foregroundStyle(.mint)
                   }
@@ -215,16 +218,19 @@ struct IslandContent: View {
           .system(size: 14, weight: .semibold))
         Spacer()
         if !state.files.isEmpty && !state.busy {
-          Button("На полку") {
+          Button(NSLocalizedString("Add to shelf", comment: "")) {
             state.keep(state.files)
             state.tab = .shelf
           }.buttonStyle(.plain).foregroundStyle(.mint)
-          Button("Сбросить") { state.load([]) }.buttonStyle(.plain).foregroundStyle(.secondary)
+          Button(NSLocalizedString("Reset", comment: "")) { state.load([]) }.buttonStyle(.plain)
+            .foregroundStyle(.secondary)
         }
       }.frame(height: 24)
       if state.targeting || state.busy {
         Label(
-          state.busy ? "Сохраняю копию рядом с оригиналом" : "Затем выберите действие",
+          state.busy
+            ? NSLocalizedString("Saving a copy beside the original", comment: "")
+            : NSLocalizedString("Then choose an action", comment: ""),
           systemImage: state.busy ? "hourglass" : "arrow.down.to.line"
         )
         .foregroundStyle(.mint).frame(maxWidth: .infinity).frame(height: 68)
@@ -237,7 +243,7 @@ struct IslandContent: View {
                 HStack {
                   Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable().frame(
                     width: 34, height: 34)
-                  Text("Перетащить").font(.callout)
+                  Text(NSLocalizedString("Drag file", comment: "")).font(.callout)
                 }.padding(9).background(
                   .white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14)
                 )
@@ -245,8 +251,10 @@ struct IslandContent: View {
               }
             }
           }
-          Button("В Finder") { state.perform(.reveal, state.files) }.haloButton()
-          Button("Ещё") { state.result = false }.haloButton()
+          Button(NSLocalizedString("In Finder", comment: "")) {
+            state.perform(.reveal, state.files)
+          }.haloButton()
+          Button(NSLocalizedString("More", comment: "")) { state.result = false }.haloButton()
         }.frame(height: 68)
       } else {
         HStack(spacing: 6) {

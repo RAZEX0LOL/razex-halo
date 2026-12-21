@@ -10,6 +10,7 @@ done
 lipo -create build/RazexHalo-{arm64,x86_64} -output "$bundle/Contents/MacOS/RazexHalo"
 zsh media.sh
 cp Info.plist "$bundle/Contents/"
+cp -R Resources/*.lproj "$bundle/Contents/Resources/"
 sign=(-s -)
 if [[ -n "${SIGN_IDENTITY:-}" ]]; then
   sign=(-s "$SIGN_IDENTITY" --options runtime --timestamp)

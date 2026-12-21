@@ -1,0 +1,494 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  --ink: #131823;
+  --muted: #525d69;
+}
+body {
+  margin: 0 auto;
+  width: min(1180px, 91%);
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: #f8f9fa;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+header,
+nav,
+.brand,
+.langs,
+.hero,
+footer,
+.panel,
+.notchhead,
+.track,
+.tabs,
+.switch,
+.download,
+.version {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.hero,
+.panel {
+  justify-content: space-between;
+}
+header {
+  height: 94px;
+}
+.brand {
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 680;
+  letter-spacing: -0.8px;
+}
+nav {
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 540;
+}
+.langs,
+.switch {
+  border-radius: 40px;
+  padding: 4px;
+  background: #e8ebee;
+}
+.langs a,
+.switch button {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.langs [aria-current],
+.switch [aria-pressed="true"] {
+  background: white;
+  color: #121923;
+  box-shadow: 0 2px 6px #0001;
+}
+.hero {
+  padding: 28px 0 94px;
+  gap: 4%;
+}
+.intro {
+  width: 44%;
+  padding-left: 1%;
+}
+.version {
+  width: fit-content;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #405263;
+}
+.version i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #119d71;
+  box-shadow: 0 0 0 4px #d9f3ea;
+  margin: 0 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(54px, 6.35vw, 90px);
+  line-height: 1.01;
+  letter-spacing: -0.042em;
+  font-weight: 650;
+  margin: 28px 0 24px;
+  text-wrap: balance;
+}
+html:lang(ru) h1 {
+  font-size: clamp(42px, 4.55vw, 66px);
+  line-height: 1.06;
+}
+p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.intro p {
+  max-width: 440px;
+}
+.download {
+  width: fit-content;
+  gap: 11px;
+  padding: 16px 24px;
+  background: var(--ink);
+  color: white;
+  border-radius: 15px;
+  margin: 32px 0 13px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.download:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+  background: #293347;
+}
+svg:not(.waves) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 22px;
+  height: 22px;
+}
+small,
+.note {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.note {
+  margin-top: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+.demo {
+  width: 52%;
+  aspect-ratio: 1/1.04;
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 93% 96%, #77f1cb 0%, transparent 50%),
+    radial-gradient(ellipse at 5% 90%, #527dfa, transparent 58%),
+    radial-gradient(ellipse at 100% 0%, #605bd4, transparent 60%), #101e49;
+  isolation: isolate;
+}
+.waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.ring {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+}
+.ring button,
+.core {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.3cqw;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  text-align: center;
+  border: 1px solid #ffffff73;
+  background: linear-gradient(145deg, #ffffff38, #ffffff10);
+  box-shadow:
+    inset 0 1px 2px #ffffff57,
+    0 9px 30px #04113726;
+  backdrop-filter: blur(19px);
+  color: white;
+  transform: translate(-50%, -50%);
+  font:
+    550 3cqw -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  transition:
+    background 0.2s,
+    scale 0.2s;
+  transform-origin: 0 0;
+}
+.ring button {
+  width: 24%;
+  cursor: pointer;
+}
+.core {
+  left: 50%;
+  top: 50%;
+  width: 35%;
+  font-size: 3.5cqw;
+  background: #0e193f98;
+}
+.core strong {
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+.ring svg:not(.waves) {
+  width: 7cqw;
+  height: 7cqw;
+}
+.core svg:not(.waves) {
+  width: 10cqw;
+  height: 10cqw;
+  color: #a6f5dd;
+}
+.ring button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #ebfff8;
+  color: #0d3a42;
+  scale: 1.07;
+}
+.switch,
+.hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.switch {
+  bottom: 9%;
+  background: #0b153a80;
+}
+.switch button {
+  padding: 8px 18px;
+  font-size: 14px;
+  color: #fff;
+  background: none;
+  cursor: pointer;
+  border: 0;
+}
+.hint {
+  bottom: 3.5%;
+  font-size: 13px;
+  color: #061930;
+  font-weight: 600;
+}
+h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+#guide,
+#install {
+  padding: 70px 1%;
+  border-top: 1px solid #d5dbe2;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-top: 48px;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+  background: white;
+  border-radius: 9px;
+  box-shadow: 0 2px 0 #cfd7de;
+  border: 1px solid #d7dce2;
+  margin-right: 6px;
+  font:
+    22px -apple-system,
+    sans-serif;
+}
+h3 {
+  margin: 20px 0 10px;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.steps p,
+.panel p,
+#install p {
+  font-size: 16px;
+}
+.panel {
+  background: #dbebfc;
+  border-radius: 28px;
+  margin-bottom: 76px;
+  padding: 0 6% 60px;
+  gap: 7%;
+}
+.panel > div:last-child {
+  width: 47%;
+  padding-top: 55px;
+}
+.panel p,
+#install p {
+  margin: 18px 0;
+}
+.notch {
+  align-self: flex-start;
+  background: #040507;
+  color: white;
+  width: 46%;
+  border-radius: 0 0 26px 26px;
+  font-size: 13px;
+  padding: 10px 24px 24px;
+  box-shadow: 0 15px 32px #1f38632e;
+}
+.notchhead,
+.track {
+  gap: 8px;
+}
+.notchhead span,
+.track span {
+  margin-left: auto;
+}
+.tabs {
+  margin: 14px 0 20px;
+  text-align: center;
+  color: #bbb;
+}
+.tabs > * {
+  flex: 1;
+}
+.tabs b {
+  color: #fff;
+  background: #29292c;
+  border-radius: 25px;
+  padding: 6px;
+}
+.cover {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #8274f7, #eb508d);
+  border-radius: 10px;
+  font-size: 28px;
+  text-align: center;
+  line-height: 50px;
+}
+.track small {
+  color: #aaa;
+  font-size: 11px;
+}
+.progress {
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #97eac6 40%, #39393e 40%);
+  margin-top: 15px;
+}
+#install p {
+  max-width: 760px;
+}
+#install a,
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+footer {
+  padding: 28px 0 46px;
+  border-top: 1px solid #dae0e5;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .hero,
+  .panel {
+    flex-direction: column;
+    gap: 38px;
+  }
+  .intro,
+  .demo,
+  .panel > div:last-child {
+    width: 100%;
+  }
+  .intro p {
+    max-width: 540px;
+  }
+  .hero {
+    padding-bottom: 54px;
+  }
+  .demo {
+    max-width: 600px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .panel > div:last-child {
+    padding: 0;
+  }
+  .notch {
+    width: min(100%, 440px);
+    align-self: center;
+  }
+  .panel {
+    padding-bottom: 25px;
+    margin-bottom: 42px;
+  }
+  #guide,
+  #install {
+    padding: 44px 0;
+  }
+  nav {
+    gap: 13px;
+  }
+  nav > a:first-child {
+    display: none;
+  }
+  header {
+    height: 72px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .langs a {
+    padding: 4px 8px;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+  .hint {
+    font-size: clamp(10px, 2.85vw, 13px);
+  }
+  .switch button {
+    font-size: 12px;
+    padding: 6px 13px;
+  }
+  .notch {
+    padding: 9px 12px 18px;
+  }
+  .track span {
+    font-size: 11px;
+  }
+  .track {
+    gap: 5px;
+  }
+  .cover {
+    width: 37px;
+    height: 37px;
+    line-height: 37px;
+  }
+  footer {
+    font-size: 12px;
+  }
+  .demo {
+    border-radius: 24px;
+  }
+  .ring {
+    top: 43%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
